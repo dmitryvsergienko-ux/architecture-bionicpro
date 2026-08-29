@@ -1,6 +1,8 @@
-version: '3.8'
+name: bionicpro
 
 services:
+
+  # ---------------------------------------------------------------- Identity
   keycloak_db:
     image: postgres:14
     environment:
@@ -8,9 +10,15 @@ services:
       POSTGRES_USER: keycloak_user
       POSTGRES_PASSWORD: keycloak_password
     volumes:
-      - ./postgres-keycloak-data:/var/lib/postgresql/data
+      - postgres-keycloak-data:/var/lib/postgresql/data
     ports:
       - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keycloak_user -d keycloak_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
   keycloak:
     image: quay.io/keycloak/keycloak:21.1
     environment:
@@ -20,23 +28,220 @@ services:
       KC_DB_URL: jdbc:postgresql://keycloak_db:5432/keycloak_db
       KC_DB_USERNAME: keycloak_user
       KC_DB_PASSWORD: keycloak_password
-    command: 
+      # Issuer в токене всегда внешний, backchannel ходит по внутреннему имени.
+      KC_HOSTNAME_URL: http://localhost:8080
+      KC_HOSTNAME_STRICT: "false"
+      KC_HOSTNAME_STRICT_BACKCHANNEL: "false"
+      KC_HEALTH_ENABLED: "true"
+    command:
       - start-dev
       - --import-realm
     volumes:
-      - ./keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json
+      - ./keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json:ro
     ports:
       - "8080:8080"
     depends_on:
-      - keycloak_db
+      keycloak_db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/8080 && echo -e 'GET /realms/reports-realm HTTP/1.1\\nHost: localhost\\nConnection: close\\n\\n' >&3 && cat <&3 | head -1 | grep -q 200"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 40s
+
+  # ---------------------------------------------------------------- Данные
+  postgres_crm:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: crm
+      POSTGRES_USER: crm_user
+      POSTGRES_PASSWORD: crm_password
+    volumes:
+      - postgres-crm-data:/var/lib/postgresql/data
+      - ./crm/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "5434:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crm_user -d crm"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8-alpine
+    environment:
+      CLICKHOUSE_DB: bionicpro
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+      - ./clickhouse/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8123/ping | grep -q Ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  telemetry-seeder:
+    build: ./telemetry-seeder
+    environment:
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_DB: bionicpro
+      SEED_DAYS: "30"
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+    restart: "no"
+
+  # ---------------------------------------------------------------- ETL
+  airflow_db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: airflow
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+    volumes:
+      - airflow-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airflow -d airflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  airflow-init:
+    build: ./airflow
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        airflow db migrate
+        airflow users create --username admin --password admin \
+          --firstname Air --lastname Flow --role Admin --email admin@example.com || true
+    environment: &airflow-env
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@airflow_db/airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+      AIRFLOW__WEBSERVER__SECRET_KEY: bionicpro-local-dev
+      AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "true"
+      CRM_DSN: host=postgres_crm port=5432 dbname=crm user=crm_user password=crm_password
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_PORT: "8123"
+      CLICKHOUSE_DB: bionicpro
+      MART_LOOKBACK_DAYS: "7"
+    volumes: &airflow-volumes
+      - ./airflow/dags:/opt/airflow/dags:ro
+      - airflow-logs:/opt/airflow/logs
+    user: "50000:0"
+    depends_on:
+      airflow_db:
+        condition: service_healthy
+    restart: "no"
+
+  airflow-scheduler:
+    build: ./airflow
+    command: scheduler
+    environment: *airflow-env
+    volumes: *airflow-volumes
+    user: "50000:0"
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+      clickhouse:
+        condition: service_healthy
+      postgres_crm:
+        condition: service_healthy
+    restart: unless-stopped
+
+  airflow-webserver:
+    build: ./airflow
+    command: webserver
+    environment: *airflow-env
+    volumes: *airflow-volumes
+    user: "50000:0"
+    ports:
+      - "8082:8080"
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------- Приложение
+  reports-api:
+    build: ./reports-api
+    environment:
+      KEYCLOAK_INTERNAL_URL: http://keycloak:8080
+      KEYCLOAK_ISSUER: http://localhost:8080/realms/reports-realm
+      KEYCLOAK_REALM: reports-realm
+      EXPECTED_AUDIENCE: reports-api
+      REQUIRED_ROLE: prothetic_user
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_DB: bionicpro
+      REPORT_DEFAULT_DAYS: "30"
+      CORS_ORIGINS: http://localhost:3000
+    ports:
+      - "8000:8000"
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+    restart: unless-stopped
+
+  auth-bff:
+    build: ./auth-bff
+    environment:
+      KEYCLOAK_PUBLIC_URL: http://localhost:8080
+      KEYCLOAK_INTERNAL_URL: http://keycloak:8080
+      KEYCLOAK_REALM: reports-realm
+      OIDC_CLIENT_ID: reports-bff
+      OIDC_CLIENT_SECRET: bff-local-dev-secret-change-me
+      BFF_PUBLIC_URL: http://localhost:8001
+      FRONTEND_URL: http://localhost:3000
+      REPORTS_API_URL: http://reports-api:8000
+      REDIS_URL: redis://redis:6379/0
+      COOKIE_SECURE: "true"
+      COOKIE_SAMESITE: lax
+    ports:
+      - "8001:8001"
+    depends_on:
+      redis:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+    restart: unless-stopped
+
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        REACT_APP_BFF_URL: http://localhost:8001
     ports:
       - "3000:3000"
-    environment:
-      REACT_APP_API_URL: http://localhost:8000
-      REACT_APP_KEYCLOAK_URL: http://localhost:8080
-      REACT_APP_KEYCLOAK_REALM: reports-realm
-      REACT_APP_KEYCLOAK_CLIENT_ID: reports-frontend
+    depends_on:
+      - auth-bff
+    restart: unless-stopped
+
+volumes:
+  postgres-keycloak-data:
+  postgres-crm-data:
+  clickhouse-data:
+  airflow-db-data:
+  airflow-logs:

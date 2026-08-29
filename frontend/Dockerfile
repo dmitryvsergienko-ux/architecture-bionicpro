@@ -1,31 +1,26 @@
 # Build stage
-FROM node:16-alpine as build
+FROM node:20-alpine AS build
 
 WORKDIR /app
 
-# Copy package files
-COPY package.json package-lock.json ./
+# Адрес BFF вшивается в бандл на этапе сборки: react-scripts подставляет
+# REACT_APP_* во время build, а не в рантайме.
+ARG REACT_APP_BFF_URL=http://localhost:8001
+ARG REACT_APP_CSRF_COOKIE=__Host-bp_csrf
+ENV REACT_APP_BFF_URL=$REACT_APP_BFF_URL
+ENV REACT_APP_CSRF_COOKIE=$REACT_APP_CSRF_COOKIE
 
-# Install dependencies
+COPY package.json package-lock.json ./
 RUN npm ci
 
-# Copy source code
 COPY . .
-
-# Build the app
 RUN npm run build
 
 # Production stage
 FROM nginx:alpine
 
-# Copy built assets from build stage
 COPY --from=build /app/build /usr/share/nginx/html
-
-# Copy nginx configuration
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-# Expose port
 EXPOSE 3000
-
-# Start nginx
 CMD ["nginx", "-g", "daemon off;"]

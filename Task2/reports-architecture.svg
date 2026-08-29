@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -80 2220 1320" width="2220" height="1320" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#4d4d4d"/></marker></defs>
+<rect x="-40" y="-80" width="2220" height="1320" fill="#ffffff"/>
+<text x="20" y="-46" font-size="26" font-weight="bold" fill="#222">BionicPRO — контур подготовки и выдачи отчётов (C4 level 2)</text>
+<rect x="1340" y="20" width="780" height="1080" rx="20" fill="none" stroke="#666" stroke-width="2" stroke-dasharray="8 4"/>
+<text x="1354" y="1070" font-size="17" font-weight="bold" fill="#333">ClickHouse — OLAP-хранилище</text>
+<text x="1354" y="1088" font-size="13" fill="#333">[Container: ClickHouse 24.8]</text>
+<path d="M300,130.0 L228.0,130.0 L360,130.0" fill="none" stroke="#4d4d4d" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="147.60000000000002" y="113.0" width="162.0" height="34" fill="#fff" stroke="#e0e0e0" stroke-width="0.8" opacity="0.97"/>
+<text x="228.60000000000002" y="127.0" font-size="10.5" fill="#333" text-anchor="middle">Телеметрия работы протеза</text>
+<text x="228.60000000000002" y="140.0" font-size="10.5" fill="#333" text-anchor="middle">[4G, mTLS]</text>
+<path d="M620,130.0 L1000.0,130.0 L1000.0,155.0 L1380,155.0" fill="none" stroke="#4d4d4d" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="931.0" y="125.5" width="138.0" height="34" fill="#fff" stroke="#e0e0e0" stroke-width="0.8" opacity="0.97"/>
+<text x="1000.0" y="139.5" font-size="10.5" fill="#333" text-anchor="middle">Запись потока событий</text>
+<text x="1000.0" y="152.5" font-size="10.5" fill="#333" text-anchor="middle">[HTTP, JSONEachRow]</text>
+<path d="M300,370.0 L432.0,370.0 L360,370.0" fill="none" stroke="#4d4d4d" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="374.4" y="353.0" width="114.0" height="34" fill="#fff" stroke="#e0e0e0" stroke-width="0.8" opacity="0.97"/>
+<text x="431.4" y="367.0" font-size="10.5" fill="#333" text-anchor="middle">Клиенты и протезы</text>
+<text x="431.4" y="380.0" font-size="10.5" fill="#333" text-anchor="middle">[SQL]</text>
+<path d="M620,370.0 L626.0,370.0 L700,370.0" fill="none" stroke="#4d4d4d" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="603.0" y="353.0" width="90.0" height="34" fill="#fff" stroke="#e0e0e0" stroke-width="0.8" opacity="0.97"/>
+<text x="648.0" y="367.0" font-size="10.5" fill="#333" text-anchor="middle">extract_crm_*</text>
+<text x="648.0" y="380.0" font-size="10.5" fill="#333" text-anchor="middle">[psycopg2]</text>
+<path d="M1000,370.0 L1258.0,370.0 L1258.0,330.0 L1380,330.0" fill="none" stroke="#4d4d4d" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1150.0" y="359.5" width="120.0" height="21" fill="#fff" stroke="#e0e0e0" stroke-width="0.8" opacity="0.97"/>
+<text x="1210.0" y="373.5" font-size="10.5" fill="#333" text-anchor="middle">INSERT crm_clients</text>
+<path d="M1000,370.0 L1122.0,370.0 L1122.0,490.0 L1380,490.0" fill="none" stroke="#4d4d4d" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1133.0" y="479.5" width="144.0" height="21" fill="#fff" stroke="#e0e0e0" stroke-width="0.8" opacity="0.97"/>
+<text x="1205.0" y="493.5" font-size="10.5" fill="#333" text-anchor="middle">INSERT crm_prosthetics</text>
+<path d="M1000,370.0 L1224.0,370.0 L1224.0,680.0 L1380,680.0" fill="none" stroke="#4d4d4d" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1161.0" y="370.5" width="126.0" height="34" fill="#fff" stroke="#e0e0e0" stroke-width="0.8" opacity="0.97"/>
+<text x="1224.0" y="384.5" font-size="10.5" fill="#333" text-anchor="middle">build_report_mart</text>
+<text x="1224.0" y="397.5" font-size="10.5" fill="#333" text-anchor="middle">[INSERT ... SELECT]</text>
+<path d="M1000,370.0 L1088.0,370.0 L1088.0,870.0 L1380,870.0" fill="none" stroke="#4d4d4d" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1031.0" y="705.0" width="114.0" height="34" fill="#fff" stroke="#e0e0e0" stroke-width="0.8" opacity="0.97"/>
+<text x="1088.0" y="719.0" font-size="10.5" fill="#333" text-anchor="middle">publish_watermark</text>
+<text x="1088.0" y="732.0" font-size="10.5" fill="#333" text-anchor="middle">[INSERT]</text>
+<path d="M1730.0,220 L1730.0,410.0 L1730.0,600" fill="none" stroke="#4d4d4d" stroke-width="2" marker-end="url(#ah)" stroke-dasharray="6 4"/>
+<rect x="1640.0" y="450.0" width="180.0" height="34" fill="#fff" stroke="#e0e0e0" stroke-width="0.8" opacity="0.97"/>
+<text x="1730.0" y="464.0" font-size="10.5" fill="#333" text-anchor="middle">Агрегация за сутки в разрезе</text>
+<text x="1730.0" y="477.0" font-size="10.5" fill="#333" text-anchor="middle">протеза</text>
+<path d="M220,810.0 L372.0,810.0 L372.0,800.0 L320,800.0" fill="none" stroke="#4d4d4d" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="249.89999999999998" y="793.0" width="90.0" height="34" fill="#fff" stroke="#e0e0e0" stroke-width="0.8" opacity="0.97"/>
+<text x="294.9" y="807.0" font-size="10.5" fill="#333" text-anchor="middle">Запрос отчёта</text>
+<text x="294.9" y="820.0" font-size="10.5" fill="#333" text-anchor="middle">[HTTPS]</text>
+<path d="M560,800.0 L586.0,800.0 L680,800.0" fill="none" stroke="#4d4d4d" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="545.0" y="783.0" width="150.0" height="34" fill="#fff" stroke="#e0e0e0" stroke-width="0.8" opacity="0.97"/>
+<text x="620.0" y="797.0" font-size="10.5" fill="#333" text-anchor="middle">GET /api/reports</text>
+<text x="620.0" y="810.0" font-size="10.5" fill="#333" text-anchor="middle">[cookie + X-CSRF-Token]</text>
+<path d="M920,800.0 L1048.0,800.0 L1040,800.0" fill="none" stroke="#4d4d4d" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="966.4" y="783.0" width="84.0" height="34" fill="#fff" stroke="#e0e0e0" stroke-width="0.8" opacity="0.97"/>
+<text x="1008.4" y="797.0" font-size="10.5" fill="#333" text-anchor="middle">GET /reports</text>
+<text x="1008.4" y="810.0" font-size="10.5" fill="#333" text-anchor="middle">[Bearer JWT]</text>
+<path d="M1320,800.0 L1282.0,800.0 L1282.0,680.0 L1380,680.0" fill="none" stroke="#4d4d4d" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1192.0" y="731.4" width="180.0" height="34" fill="#fff" stroke="#e0e0e0" stroke-width="0.8" opacity="0.97"/>
+<text x="1282.0" y="745.4" font-size="10.5" fill="#333" text-anchor="middle">SELECT по ключу пользователя</text>
+<text x="1282.0" y="758.4" font-size="10.5" fill="#333" text-anchor="middle">[готовые агрегаты]</text>
+<path d="M1320,800.0 L1384.0,800.0 L1384.0,870.0 L1380,870.0" fill="none" stroke="#4d4d4d" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1297.0" y="794.5" width="174.0" height="21" fill="#fff" stroke="#e0e0e0" stroke-width="0.8" opacity="0.97"/>
+<text x="1384.0" y="808.5" font-size="10.5" fill="#333" text-anchor="middle">Проверка готовности периода</text>
+<rect x="40" y="60" width="260" height="140" rx="8" fill="#1061B0" stroke="#0D5091" stroke-width="2"/>
+<text x="170.0" y="84" font-size="14.5" font-weight="bold" fill="#fff" text-anchor="middle">Программа в чипе протеза</text>
+<text x="170.0" y="101" font-size="11" fill="#e6e6e6" text-anchor="middle">[Software System]</text>
+<text x="170.0" y="118" font-size="10" fill="#e9e9e9" text-anchor="middle">Поток событий распознавания движений</text>
+<rect x="360" y="60" width="260" height="140" rx="8" fill="#23A2D9" stroke="#0E7DAD" stroke-width="2"/>
+<text x="490.0" y="84" font-size="14.5" font-weight="bold" fill="#fff" text-anchor="middle">API Gateway</text>
+<text x="490.0" y="101" font-size="11" fill="#e6e6e6" text-anchor="middle">[Container: Envoy / nginx]</text>
+<text x="490.0" y="118" font-size="10" fill="#e9e9e9" text-anchor="middle">Приём телеметрии, mTLS устройства</text>
+<rect x="40" y="300" width="260" height="140" rx="8" fill="#23A2D9" stroke="#0E7DAD" stroke-width="2"/>
+<text x="170.0" y="324" font-size="14.5" font-weight="bold" fill="#fff" text-anchor="middle">CRM</text>
+<text x="170.0" y="341" font-size="11" fill="#e6e6e6" text-anchor="middle">[Container: Битрикс24]</text>
+<text x="170.0" y="358" font-size="10" fill="#e9e9e9" text-anchor="middle">Клиенты, заказы, выданные протезы</text>
+<path d="M360,314 L360,426 A130.0,14 0 0 0 620,426 L620,314 Z" fill="#23A2D9" stroke="#0E7DAD" stroke-width="2"/>
+<ellipse cx="490.0" cy="314" rx="130.0" ry="14" fill="#23A2D9" stroke="#0E7DAD" stroke-width="2"/>
+<text x="490.0" y="350" font-size="14.5" font-weight="bold" fill="#fff" text-anchor="middle">CRM DB</text>
+<text x="490.0" y="367" font-size="11" fill="#e6e6e6" text-anchor="middle">[Container: PostgreSQL / Oracle]</text>
+<rect x="700" y="280" width="300" height="180" rx="8" fill="#2A9D5C" stroke="#1E7845" stroke-width="2"/>
+<text x="850.0" y="304" font-size="14.5" font-weight="bold" fill="#fff" text-anchor="middle">Apache Airflow</text>
+<text x="850.0" y="321" font-size="11" fill="#e6e6e6" text-anchor="middle">[Container: Airflow 2.10, LocalExecutor]</text>
+<text x="850.0" y="338" font-size="10" fill="#e9e9e9" text-anchor="middle">DAG crm_to_olap_report_mart, расписание 0 * * * *</text>
+<circle cx="120.0" cy="746" r="26" fill="#6C6477" stroke="#4D4D4D" stroke-width="2"/>
+<rect x="20" y="768" width="200" height="132" rx="18" fill="#6C6477" stroke="#4D4D4D" stroke-width="2"/>
+<text x="120.0" y="802" font-size="14.5" font-weight="bold" fill="#fff" text-anchor="middle">Пилот протеза</text>
+<text x="120.0" y="819" font-size="11" fill="#e6e6e6" text-anchor="middle">[Person]</text>
+<rect x="320" y="730" width="240" height="140" rx="8" fill="#23A2D9" stroke="#0E7DAD" stroke-width="2"/>
+<text x="440.0" y="754" font-size="14.5" font-weight="bold" fill="#fff" text-anchor="middle">Портал отчётов</text>
+<text x="440.0" y="771" font-size="11" fill="#e6e6e6" text-anchor="middle">[Container: React 18, TypeScript]</text>
+<text x="440.0" y="788" font-size="10" fill="#e9e9e9" text-anchor="middle">Кнопки «Сформировать отчёт» и «Скачать</text>
+<text x="440.0" y="800" font-size="10" fill="#e9e9e9" text-anchor="middle">CSV»</text>
+<rect x="680" y="730" width="240" height="140" rx="8" fill="#23A2D9" stroke="#0E7DAD" stroke-width="2"/>
+<text x="800.0" y="754" font-size="14.5" font-weight="bold" fill="#fff" text-anchor="middle">Auth BFF</text>
+<text x="800.0" y="771" font-size="11" fill="#e6e6e6" text-anchor="middle">[Container: FastAPI]</text>
+<text x="800.0" y="788" font-size="10" fill="#e9e9e9" text-anchor="middle">Сессия в cookie, Bearer подставляется</text>
+<text x="800.0" y="800" font-size="10" fill="#e9e9e9" text-anchor="middle">здесь</text>
+<rect x="1040" y="720" width="280" height="160" rx="8" fill="#2A9D5C" stroke="#1E7845" stroke-width="2"/>
+<text x="1180.0" y="744" font-size="14.5" font-weight="bold" fill="#fff" text-anchor="middle">reports-api</text>
+<text x="1180.0" y="761" font-size="11" fill="#e6e6e6" text-anchor="middle">[Container: FastAPI, Python 3.12]</text>
+<text x="1180.0" y="778" font-size="10" fill="#e9e9e9" text-anchor="middle">Ресурс-сервер: проверка токена, роли и владельца</text>
+<text x="1180.0" y="790" font-size="10" fill="#e9e9e9" text-anchor="middle">отчёта</text>
+<path d="M1380,104 L1380,206 A350.0,14 0 0 0 2080,206 L2080,104 Z" fill="#23A2D9" stroke="#0E7DAD" stroke-width="2"/>
+<ellipse cx="1730.0" cy="104" rx="350.0" ry="14" fill="#23A2D9" stroke="#0E7DAD" stroke-width="2"/>
+<text x="1730.0" y="140" font-size="14.5" font-weight="bold" fill="#fff" text-anchor="middle">telemetry_raw</text>
+<text x="1730.0" y="157" font-size="11" fill="#e6e6e6" text-anchor="middle">[Table: MergeTree]</text>
+<text x="1730.0" y="174" font-size="10" fill="#e9e9e9" text-anchor="middle">Сырые события: жест, задержка, заряд, шум ЭМГ</text>
+<path d="M1380,284 L1380,376 A350.0,14 0 0 0 2080,376 L2080,284 Z" fill="#2A9D5C" stroke="#1E7845" stroke-width="2"/>
+<ellipse cx="1730.0" cy="284" rx="350.0" ry="14" fill="#2A9D5C" stroke="#1E7845" stroke-width="2"/>
+<text x="1730.0" y="320" font-size="14.5" font-weight="bold" fill="#fff" text-anchor="middle">crm_clients</text>
+<text x="1730.0" y="337" font-size="11" fill="#e6e6e6" text-anchor="middle">[Table: ReplacingMergeTree]</text>
+<text x="1730.0" y="354" font-size="10" fill="#e9e9e9" text-anchor="middle">Справочник клиентов из CRM</text>
+<path d="M1380,444 L1380,536 A350.0,14 0 0 0 2080,536 L2080,444 Z" fill="#2A9D5C" stroke="#1E7845" stroke-width="2"/>
+<ellipse cx="1730.0" cy="444" rx="350.0" ry="14" fill="#2A9D5C" stroke="#1E7845" stroke-width="2"/>
+<text x="1730.0" y="480" font-size="14.5" font-weight="bold" fill="#fff" text-anchor="middle">crm_prosthetics</text>
+<text x="1730.0" y="497" font-size="11" fill="#e6e6e6" text-anchor="middle">[Table: ReplacingMergeTree]</text>
+<text x="1730.0" y="514" font-size="10" fill="#e9e9e9" text-anchor="middle">Справочник протезов, признак согласия на сбор</text>
+<path d="M1380,614 L1380,746 A350.0,14 0 0 0 2080,746 L2080,614 Z" fill="#2A9D5C" stroke="#1E7845" stroke-width="2"/>
+<ellipse cx="1730.0" cy="614" rx="350.0" ry="14" fill="#2A9D5C" stroke="#1E7845" stroke-width="2"/>
+<text x="1730.0" y="650" font-size="14.5" font-weight="bold" fill="#fff" text-anchor="middle">report_user_daily</text>
+<text x="1730.0" y="667" font-size="11" fill="#e6e6e6" text-anchor="middle">[Table: ReplacingMergeTree]</text>
+<text x="1730.0" y="684" font-size="10" fill="#e9e9e9" text-anchor="middle">Витрина: ORDER BY (keycloak_username, report_date, prosthetic_id)</text>
+<path d="M1380,824 L1380,916 A350.0,14 0 0 0 2080,916 L2080,824 Z" fill="#2A9D5C" stroke="#1E7845" stroke-width="2"/>
+<ellipse cx="1730.0" cy="824" rx="350.0" ry="14" fill="#2A9D5C" stroke="#1E7845" stroke-width="2"/>
+<text x="1730.0" y="860" font-size="14.5" font-weight="bold" fill="#fff" text-anchor="middle">etl_watermark</text>
+<text x="1730.0" y="877" font-size="11" fill="#e6e6e6" text-anchor="middle">[Table: ReplacingMergeTree]</text>
+<text x="1730.0" y="894" font-size="10" fill="#e9e9e9" text-anchor="middle">До какой даты витрина доведена</text>
+<rect x="40" y="990" width="1180" height="190" fill="#fff" stroke="#999" stroke-width="1.5"/>
+<text x="50" y="1008" font-size="11" fill="#333">Зелёным выделено то, что добавлено Заданием 2.</text>
+<text x="50" y="1022" font-size="11" fill="#333">Тяжёлых расчётов в момент запроса нет: reports-api читает готовые агрегаты витрины одним диапазоном засечек по ключу (keycloak_username, report_date).</text>
+<text x="50" y="1036" font-size="11" fill="#333">Период отчёта усекается по etl_watermark, поэтому пользователь не получает данные, которые ETL ещё не обработал.</text>
+</svg>
