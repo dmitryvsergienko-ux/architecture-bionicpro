@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="python" version="24.8.4">
+  <diagram name="auth-flow" id="d-authflow">
+    <mxGraphModel dx="1643" dy="1926" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="a0" value="Пилот протеза (браузер)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#8C8496;strokeColor=#736782;fontColor=#ffffff;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="15" y="40" width="290" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="l0" style="endArrow=none;html=1;dashed=1;dashPattern=6 6;strokeColor=#999999;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="160" y="124" as="sourcePoint" />
+            <mxPoint x="160" y="1684" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a1" value="Портал отчётов (SPA)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#2A9D5C;strokeColor=#1E7845;fontColor=#ffffff;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="355" y="40" width="290" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" style="endArrow=none;html=1;dashed=1;dashPattern=6 6;strokeColor=#999999;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="500" y="124" as="sourcePoint" />
+            <mxPoint x="500" y="1684" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a2" value="Auth BFF" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#2A9D5C;strokeColor=#1E7845;fontColor=#ffffff;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="695" y="40" width="290" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" style="endArrow=none;html=1;dashed=1;dashPattern=6 6;strokeColor=#999999;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="840" y="124" as="sourcePoint" />
+            <mxPoint x="840" y="1684" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a3" value="Session Store (Redis)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#2A9D5C;strokeColor=#1E7845;fontColor=#ffffff;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="1035" y="40" width="290" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" style="endArrow=none;html=1;dashed=1;dashPattern=6 6;strokeColor=#999999;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1180" y="124" as="sourcePoint" />
+            <mxPoint x="1180" y="1684" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a4" value="Keycloak региона N" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#2A9D5C;strokeColor=#1E7845;fontColor=#ffffff;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="1375" y="40" width="290" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" style="endArrow=none;html=1;dashed=1;dashPattern=6 6;strokeColor=#999999;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1520" y="124" as="sourcePoint" />
+            <mxPoint x="1520" y="1684" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a5" value="Национальная удостоверяющая служба" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#8C8496;strokeColor=#736782;fontColor=#ffffff;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="1715" y="40" width="290" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="l5" style="endArrow=none;html=1;dashed=1;dashPattern=6 6;strokeColor=#999999;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1860" y="124" as="sourcePoint" />
+            <mxPoint x="1860" y="1684" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a6" value="API Gateway и сервисы" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#2A9D5C;strokeColor=#1E7845;fontColor=#ffffff;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="2055" y="40" width="290" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="l6" style="endArrow=none;html=1;dashed=1;dashPattern=6 6;strokeColor=#999999;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2200" y="124" as="sourcePoint" />
+            <mxPoint x="2200" y="1684" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m0" value="1. Открывает портал отчётов" style="html=1;endArrow=block;endFill=1;strokeColor=#4d4d4d;verticalAlign=bottom;align=center;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="160" y="190" as="sourcePoint" />
+            <mxPoint x="500" y="190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m1" value="2. GET /auth/login?country=RU" style="html=1;endArrow=block;endFill=1;strokeColor=#4d4d4d;verticalAlign=bottom;align=center;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="500" y="256" as="sourcePoint" />
+            <mxPoint x="840" y="256" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m2" value="3. Генерация code_verifier, code_challenge S256, state, nonce" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#4d4d4d;align=left;verticalAlign=middle;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="840" y="322" as="sourcePoint" />
+            <mxPoint x="840" y="356" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1030" y="322" />
+              <mxPoint x="1030" y="356" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m3" value="4. 302 на /authorize (code_challenge, state, nonce)" style="html=1;dashed=1;dashPattern=8 6;endArrow=block;endFill=1;strokeColor=#4d4d4d;verticalAlign=bottom;align=center;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="840" y="422" as="sourcePoint" />
+            <mxPoint x="160" y="422" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m4" value="5. GET /authorize" style="html=1;endArrow=block;endFill=1;strokeColor=#4d4d4d;verticalAlign=bottom;align=center;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="160" y="488" as="sourcePoint" />
+            <mxPoint x="1520" y="488" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m5" value="6. Делегирование аутентификации, Home Realm Discovery" style="html=1;endArrow=block;endFill=1;strokeColor=#4d4d4d;verticalAlign=bottom;align=center;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1520" y="554" as="sourcePoint" />
+            <mxPoint x="1860" y="554" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m6" value="7. id_token / SAML assertion" style="html=1;dashed=1;dashPattern=8 6;endArrow=block;endFill=1;strokeColor=#4d4d4d;verticalAlign=bottom;align=center;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1860" y="620" as="sourcePoint" />
+            <mxPoint x="1520" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m7" value="8. Запрос атрибутов по LDAPS, Import Users = OFF" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#4d4d4d;align=left;verticalAlign=middle;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1520" y="686" as="sourcePoint" />
+            <mxPoint x="1520" y="720" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1710" y="686" />
+              <mxPoint x="1710" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m8" value="9. 302 на BFF /auth/callback?code&amp;state" style="html=1;dashed=1;dashPattern=8 6;endArrow=block;endFill=1;strokeColor=#4d4d4d;verticalAlign=bottom;align=center;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1520" y="786" as="sourcePoint" />
+            <mxPoint x="160" y="786" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m9" value="10. GET /auth/callback?code&amp;state" style="html=1;endArrow=block;endFill=1;strokeColor=#4d4d4d;verticalAlign=bottom;align=center;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="160" y="852" as="sourcePoint" />
+            <mxPoint x="840" y="852" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m10" value="11. POST /token: code + code_verifier + client_secret" style="html=1;endArrow=block;endFill=1;strokeColor=#4d4d4d;verticalAlign=bottom;align=center;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="840" y="918" as="sourcePoint" />
+            <mxPoint x="1520" y="918" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m11" value="12. access_token, refresh_token, id_token" style="html=1;dashed=1;dashPattern=8 6;endArrow=block;endFill=1;strokeColor=#4d4d4d;verticalAlign=bottom;align=center;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1520" y="984" as="sourcePoint" />
+            <mxPoint x="840" y="984" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m12" value="13. SET session:&lt;opaque&gt; с токенами, короткий TTL" style="html=1;endArrow=block;endFill=1;strokeColor=#4d4d4d;verticalAlign=bottom;align=center;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="840" y="1050" as="sourcePoint" />
+            <mxPoint x="1180" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m13" value="14. 302 на SPA, Set-Cookie __Host-session (HttpOnly, Secure, SameSite=Strict)" style="html=1;dashed=1;dashPattern=8 6;endArrow=block;endFill=1;strokeColor=#4d4d4d;verticalAlign=bottom;align=center;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="840" y="1116" as="sourcePoint" />
+            <mxPoint x="160" y="1116" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m14" value="15. GET /api/reports с cookie и X-CSRF-Token" style="html=1;endArrow=block;endFill=1;strokeColor=#4d4d4d;verticalAlign=bottom;align=center;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="500" y="1182" as="sourcePoint" />
+            <mxPoint x="840" y="1182" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m15" value="16. GET session:&lt;opaque&gt;" style="html=1;endArrow=block;endFill=1;strokeColor=#4d4d4d;verticalAlign=bottom;align=center;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="840" y="1248" as="sourcePoint" />
+            <mxPoint x="1180" y="1248" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m16" value="17. GET /reports, Authorization: Bearer access_token" style="html=1;endArrow=block;endFill=1;strokeColor=#4d4d4d;verticalAlign=bottom;align=center;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="840" y="1314" as="sourcePoint" />
+            <mxPoint x="2200" y="1314" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m17" value="18. Проверка подписи, aud, iss, exp по JWKS" style="html=1;endArrow=block;endFill=1;strokeColor=#4d4d4d;verticalAlign=bottom;align=center;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2200" y="1380" as="sourcePoint" />
+            <mxPoint x="1520" y="1380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m18" value="19. 200 OK, данные отчёта" style="html=1;dashed=1;dashPattern=8 6;endArrow=block;endFill=1;strokeColor=#4d4d4d;verticalAlign=bottom;align=center;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2200" y="1446" as="sourcePoint" />
+            <mxPoint x="840" y="1446" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m19" value="20. 200 OK, отчёт. Токенов в ответе нет" style="html=1;dashed=1;dashPattern=8 6;endArrow=block;endFill=1;strokeColor=#4d4d4d;verticalAlign=bottom;align=center;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="840" y="1512" as="sourcePoint" />
+            <mxPoint x="500" y="1512" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m20" value="21. refresh_token grant при истечении, без участия фронтенда" style="html=1;endArrow=block;endFill=1;strokeColor=#4d4d4d;verticalAlign=bottom;align=center;fontSize=11;labelBackgroundColor=#FFFFFF;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="840" y="1578" as="sourcePoint" />
+            <mxPoint x="1520" y="1578" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" value="Токены, полученные от IdP, существуют только на участке Auth BFF — Session Store — Keycloak.&lt;br&gt;В браузер уходит непрозрачная сессионная cookie, по которой восстановить access- или refresh-токен невозможно.&lt;br&gt;Шаги 6-8: страна пользователя определяет, какая внешняя служба проверяет учётные данные; персональные данные остаются в её юрисдикции." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF7D6;strokeColor=#C9A400;align=left;verticalAlign=top;spacing=8;fontSize=12;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="15" y="1714" width="1360" height="130" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
